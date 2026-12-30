@@ -8,7 +8,7 @@ import {
   CardActions,
   CardContent,
   CircularProgress,
-  Grid2,
+  Grid,
   IconButton,
   Menu,
   MenuItem,
@@ -90,7 +90,7 @@ export default function TeamCard ({ competitionID, team, setLoading, setSuccessM
   }
 
   return (
-    <Grid2>
+    <Grid>
       <Box sx={{ minWidth: 150 }}>
         <Card variant="outlined" sx={{ width: 150, height: 120 }}>
           <CardActionArea>
@@ -111,6 +111,6 @@ export default function TeamCard ({ competitionID, team, setLoading, setSuccessM
       </Box>
       { deleteTeamOpen ? <DeleteTeam competitionID={competitionID} team={team} closeDialog={closeDeleteTeam} setLoading={setLoading} setSuccessMessage={setSuccessMessage} setErrorMessage={setErrorMessage}/> : null }
       { updateTeamOpen ? <UpdateTeam competitionID={competitionID} team={team} closeDialog={closeUpdateTeam} setUpdating={setUpdating} setSuccessMessage={setSuccessMessage} setErrorMessage={setErrorMessage} /> : null }
-    </Grid2>
+    </Grid>
   )
 }

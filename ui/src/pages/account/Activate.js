@@ -40,28 +40,28 @@ export default function Activate () {
   }
 
   return (
-    <Box padding='5px' sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-      <Box padding='10px 10px 5px 10px'>
+    <Box sx={{ padding: '5px', display: 'flex', flexDirection: 'column', height: '100%' }}>
+      <Box sx={{ padding: '10px 10px 5px 10px' }}>
         <Box sx={{ display: 'flex' }}>
-          <Typography sx={{ flexGrow: '1', marginBottom: '3px' }} variant='h5' textAlign='left' gutterBottom>{'\u00A0'}</Typography>
+          <Typography sx={{ flexGrow: '1', marginBottom: '3px', textAlign: 'left' }} variant='h5' gutterBottom>{'\u00A0'}</Typography>
         </Box>
       </Box>
-      <Box padding='10px'>
+      <Box sx={{ padding: '10px' }}>
         <Divider sx={{ borderBottomWidth: 4, borderColor: '#1976d2' }} />
       </Box>
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexGrow: '1', flexDirection: 'column' }}>
         <Box sx={{ flexGrow: '1' }}></Box>
         <Box className='login-box'>
           <Box className='login-top'>
-            <Typography sx={{ flexGrow: '1', marginBottom: '0' }} variant='h5' textAlign='center'>VBCompetitions</Typography>
+            <Typography sx={{ flexGrow: '1', marginBottom: '0', textAlign: 'center' }} variant='h5'>VBCompetitions</Typography>
           </Box>
           <form method='post' action={`${window.VBC_UI_URL}/account/${user.linkID}`}>
             <Box className='login-input'>
-              <Typography sx={{padding: '10px'}} variant='body2' textAlign='center'>Make a note of your username,<br />you will need it every time you log in</Typography>
+              <Typography sx={{ padding: '10px', textAlign: 'center' }} variant='body2'>Make a note of your username,<br />you will need it every time you log in</Typography>
               <TextField id='login-username' disabled={true} name='login-username' sx={{ width: '35ch' }} label='Username' value={user.username} variant='outlined' />
             </Box>
             <Box className='login-input'>
-              <Typography sx={{padding: '10px'}} variant='body2' textAlign='center'>Enter a password for your new account<br />The password must be at least 10 characters long</Typography>
+              <Typography sx={{ padding: '10px', textAlign: 'center' }} variant='body2'>Enter a password for your new account<br />The password must be at least 10 characters long</Typography>
               <FormControl sx={{ m: 1, width: '35ch' }} variant='outlined'>
                 <InputLabel htmlFor='outlined-adornment-password'>Password</InputLabel>
                 <OutlinedInput

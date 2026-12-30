@@ -90,7 +90,7 @@ export default function CompetitionCard ({ competition, setLoading, setSuccessMe
           <CardActionArea>
             <Link to={`/c/${competition.id}`}>
               <CardContent sx={{ height: 168 }}>
-                <Typography textAlign='center' variant="body2" component="div" className={competition.complete ? 'green' : 'blue'} sx={{ marginBottom: '20px' }}>{competition.complete ? '[complete]' : '[ongoing]'}</Typography>
+                <Typography sx={{ textAlign: 'center', marginBottom: '20px' }} variant="body2" component="div" className={competition.complete ? 'green' : 'blue'}>{competition.complete ? '[complete]' : '[ongoing]'}</Typography>
                 {
                   competition.name.length > 50
                   ?

@@ -175,7 +175,7 @@ function MatchResultDialog ({ competition, competitionID, match, homeTeam, awayT
   const mvps = (
     <Box>
       <Box>
-        <Typography sx={{ padding: '5px 10px', display: 'inline' }} variant="subtitle2" component='span' textAlign='center'>Team MVP</Typography>
+        <Typography sx={{ padding: '5px 10px', display: 'inline', textAlign: 'center' }} variant="subtitle2" component='span'>Team MVP</Typography>
       </Box>
       <Box sx={{ display: 'flex' }}>
         <Box sx={{ display: 'flex', alignItems: 'center', width: '50%', borderStyle: 'solid', borderWidth: '0px 1px 0px 0px', borderColor: '#d7d7d7', padding: '0px 5px' }}>
@@ -186,7 +186,7 @@ function MatchResultDialog ({ competition, competitionID, match, homeTeam, awayT
         </Box>
       </Box>
       <Box>
-        <Typography sx={{ padding: '5px 10px', display: 'inline' }} variant="subtitle2" component='span' textAlign='center'>Match MVP</Typography>
+        <Typography sx={{ padding: '5px 10px', display: 'inline', textAlign: 'center' }} variant="subtitle2" component='span'>Match MVP</Typography>
       </Box>
       <Box sx={{ display: 'flex' }}>
         <Box sx={{ display: 'flex', alignItems: 'center', width: '100%', padding: '5px' }}>
@@ -202,10 +202,10 @@ function MatchResultDialog ({ competition, competitionID, match, homeTeam, awayT
       <DialogContent>
         <Box id='teams' sx={{ minWidth: '100px', maxWidth: '500px', display: 'flex' }}>
           <Box id='homeTeam' sx={{ width: '50%', justifyContent: "center", display: 'flex' }}>
-            <Typography sx={{ padding: '5px 10px', display: 'inline' }} variant="h6" component='span' textAlign='center'>{homeTeam.getName()}</Typography>
+            <Typography sx={{ padding: '5px 10px', display: 'inline', textAlign: 'center' }} variant="h6" component='span'>{homeTeam.getName()}</Typography>
           </Box>
           <Box id='awayTeam' sx={{ width: '50%', justifyContent: "center", display: 'flex' }}>
-            <Typography sx={{ padding: '5px 10px', display: 'inline', justifyContent: "center" }} variant="h6" component='span' textAlign='center'>{awayTeam.getName()}</Typography>
+            <Typography sx={{ padding: '5px 10px', display: 'inline', textAlign: 'center' }} variant="h6" component='span'>{awayTeam.getName()}</Typography>
           </Box>
         </Box>
         <Divider />

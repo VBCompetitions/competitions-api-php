@@ -15,8 +15,8 @@ final class Page
         $body = '<!DOCTYPE html><html><head><title>VBCompetitions API</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <script defer="defer" src="'.$config->getBasePath().'/ui/api-url.js"></script>
-        <script defer="defer" src="'.$config->getBasePath().'/ui/static/js/main.227f512c.js"></script>
-        <link href="'.$config->getBasePath().'/ui/static/css/main.99e5422d.css" rel="stylesheet">
+        <script defer="defer" src="'.$config->getBasePath().'/ui/static/js/main.fda08330.js"></script>
+        <link href="'.$config->getBasePath().'/ui/static/css/main.4a51465b.css" rel="stylesheet">
         </head><body><div id="root"></div></body></html>';
         $res->getBody()->write($body);
         return $res;

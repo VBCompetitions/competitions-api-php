@@ -1,5 +1,5 @@
 // import logo from './logo.svg'
-import React, { useState } from 'react'
+import { useState } from 'react'
 import './App.css'
 import Box from '@mui/material/Box'
 import NotificationSnackbar from './pages/components/NotificationSnackbar.js'

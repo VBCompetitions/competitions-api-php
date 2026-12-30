@@ -72,25 +72,25 @@ export default function AppsViewer ({ setLoading, setSuccessMessage, setErrorMes
 
   return (
     <Box sx={{ padding: '10px' }}>
-      <Box textAlign='right' padding='0px 30px'>
+      <Box sx={{ padding: '0px 30px', textAlign: 'right' }}>
         <Button aria-label='New App' variant='outlined' startIcon={<AddRoundedIcon />} onClick={openNewApp}>Define New App</Button>
       </Box>
-      <Box padding='10px 30px'>
+      <Box sx={{ padding: '10px 30px' }}>
         <TableContainer component={Paper}>
           <Table sx={{ padding: '10px', minWidth: 650 }} aria-label='simple table'>
             <TableHead>
               <TableRow className='data-table'>
                 <TableCell align='center'>
-                  <Typography textAlign='center' variant='button' component='div' className='white'>Name</Typography>
+                  <Typography sx={{ textAlign: 'center' }} variant='button' component='div' className='white'>Name</Typography>
                 </TableCell>
                 <TableCell align='center'>
-                  <Typography textAlign='center' variant='button' component='div' className='white'>Root Path</Typography>
+                  <Typography sx={{ textAlign: 'center' }} variant='button' component='div' className='white'>Root Path</Typography>
                 </TableCell>
                 <TableCell align='center'>
-                  <Typography textAlign='center' variant='button' component='div' className='white'>Roles</Typography>
+                  <Typography sx={{ textAlign: 'center' }} variant='button' component='div' className='white'>Roles</Typography>
                 </TableCell>
                   <TableCell align='center'>
-                    <Typography textAlign='center' variant='button' component='div' className='white'>Actions</Typography>
+                    <Typography sx={{ textAlign: 'center' }} variant='button' component='div' className='white'>Actions</Typography>
                   </TableCell>
               </TableRow>
             </TableHead>

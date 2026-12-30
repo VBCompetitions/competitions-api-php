@@ -47,17 +47,17 @@ final class Logger
         return $context;
     }
 
-    public function error(string $msg, string $resource = null) : void
+    public function error(string $msg, ?string $resource = null) : void
     {
         $this->logger->error($msg, $this->getContext($resource));
     }
 
-    public function info(string $msg, string $resource = null) : void
+    public function info(string $msg, ?string $resource = null) : void
     {
         $this->logger->info($msg, $this->getContext($resource));
     }
 
-    public function debug(string $msg, string $resource = null) : void
+    public function debug(string $msg, ?string $resource = null) : void
     {
         $this->logger->debug($msg, $this->getContext($resource));
     }

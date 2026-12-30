@@ -73,35 +73,35 @@ export default function Root ({ username, setUsername }) {
     } else {
       loadingMessage = 'Loading...'
     }
-    body = <Box  sx={{ flexGrow: '1' }} padding='5px'>
-      <Box padding='10px 10px 5px 10px'>
+    body = <Box  sx={{ flexGrow: '1', padding: '5px' }}>
+      <Box sx={{ padding: '10px 10px 5px 10px' }}>
         <Box sx={{ display: 'flex' }}>
-          <Typography sx={{ flexGrow: '1', marginBottom: '3px' }} variant='h5' textAlign='left' gutterBottom>{loadingMessage}</Typography>
+          <Typography sx={{ flexGrow: '1', marginBottom: '3px', textAlign: 'left' }} variant='h5' gutterBottom>{loadingMessage}</Typography>
         </Box>
       </Box>
-      <Box padding='10px'>
+      <Box sx={{ padding: '10px' }}>
         <LinearProgress />
       </Box>
     </Box>
   } else {
     if (location.pathname === '/') {
-      body = <Box padding='5px' sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-        <Box padding='10px 10px 5px 10px'>
+      body = <Box sx={{ display: 'flex', flexDirection: 'column', height: '100%', padding: '5px' }}>
+        <Box sx={{ padding: '10px 10px 5px 10px' }}>
           <Box sx={{ display: 'flex' }}>
-            <Typography sx={{ flexGrow: '1', marginBottom: '3px' }} variant='h5' textAlign='left' gutterBottom>Home</Typography>
+            <Typography sx={{ flexGrow: '1', marginBottom: '3px', textAlign: 'left' }} variant='h5' gutterBottom>Home</Typography>
           </Box>
         </Box>
-        <Box padding='10px'>
+        <Box sx={{ padding: '10px' }}>
           <Divider sx={{ borderBottomWidth: 4, borderColor: '#1976d2' }} />
         </Box>
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexGrow: '1', flexDirection: 'column' }}>
           <Box sx={{ flexGrow: '1' }}></Box>
-          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }} padding='10px' >
+          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '10px' }} >
             <Link to={'/c'}>
               <Button variant='contained'>Competitions</Button>
             </Link>
           </Box>
-          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }} padding='10px' >
+          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '10px' }} >
             <Link to={'/account'}>
               <Button variant='contained'>My Account</Button>
             </Link>
