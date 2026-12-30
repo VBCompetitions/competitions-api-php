@@ -67,7 +67,7 @@ export default function LogsViewer ({ setLoading, setSuccessMessage, setErrorMes
 
   return (
     <Box sx={{ padding: '10px' }}>
-      <Box padding="10px">
+      <Box sx={{ padding: '10px' }}>
         <Box sx={{ display: 'flex' }}>
           <FormControl>
             <InputLabel id="select-log-date-label">Date</InputLabel>
@@ -101,22 +101,22 @@ export default function LogsViewer ({ setLoading, setSuccessMessage, setErrorMes
             <TableHead>
               <TableRow className='data-table'>
                 <TableCell align='center'>
-                  <Typography textAlign='center' variant='button' component='div' className='white'>Timestamp</Typography>
+                  <Typography sx={{ textAlign: 'center' }} variant='button' component='div' className='white'>Timestamp</Typography>
                 </TableCell>
                 <TableCell align='center'>
-                  <Typography textAlign='center' variant='button' component='div' className='white'>Level</Typography>
+                  <Typography sx={{ textAlign: 'center' }} variant='button' component='div' className='white'>Level</Typography>
                 </TableCell>
                 <TableCell align='center'>
-                  <Typography textAlign='center' variant='button' component='div' className='white'>Message</Typography>
+                  <Typography sx={{ textAlign: 'center' }} variant='button' component='div' className='white'>Message</Typography>
                 </TableCell>
                 <TableCell align='center'>
-                  <Typography textAlign='center' variant='button' component='div' className='white'>User</Typography>
+                  <Typography sx={{ textAlign: 'center' }} variant='button' component='div' className='white'>User</Typography>
                 </TableCell>
                 <TableCell align='center'>
-                  <Typography textAlign='center' variant='button' component='div' className='white'>App</Typography>
+                  <Typography sx={{ textAlign: 'center' }} variant='button' component='div' className='white'>App</Typography>
                 </TableCell>
                 <TableCell align='center'>
-                  <Typography textAlign='center' variant='button' component='div' className='white'>Context</Typography>
+                  <Typography sx={{ textAlign: 'center' }} variant='button' component='div' className='white'>Context</Typography>
                 </TableCell>
               </TableRow>
             </TableHead>

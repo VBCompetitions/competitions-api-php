@@ -65,7 +65,7 @@ export function InsufficientRoles () {
     <Box sx={{ flexGrow: '1' }}></Box>
     <Box className='data-box'>
       <Box className='data-box-header'>
-        <Typography sx={{ flexGrow: '1', marginBottom: '3px' }} variant='h5' textAlign='left'>Permission Denied</Typography>
+        <Typography sx={{ flexGrow: '1', marginBottom: '3px', textAlign: 'left' }} variant='h5'>Permission Denied</Typography>
       </Box>
       <Box className='data-box-section'>
         You do not have sufficient permission to see this page

@@ -7,7 +7,7 @@ import {
   CardActions,
   CardContent,
   CircularProgress,
-  Grid2,
+  Grid,
   IconButton,
   Menu,
   MenuItem,
@@ -97,7 +97,7 @@ function TeamCard ({ competition, club, selectAction, triggerLoading, triggerRef
   }
 
   return (
-    <Grid2>
+    <Grid>
       <Box sx={{ minWidth: 150 }}>
         <Card variant="outlined" sx={{ width: 150, height: 120 }}>
           <CardActionArea onClick={() => {selectAction(competition.id)}}>
@@ -130,7 +130,7 @@ function TeamCard ({ competition, club, selectAction, triggerLoading, triggerRef
           </CardActions>
         </Card>
       </Box>
-    </Grid2>
+    </Grid>
   )
 }
 

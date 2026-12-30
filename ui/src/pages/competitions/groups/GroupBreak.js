@@ -9,7 +9,7 @@ function GroupBreak ({ competition, groupBreak }) {
   return (
     <Box sx={{ padding: '2px 0px' }}>
       <Card width='100%' sx={{ padding: '2px 5px' }}>
-        <Typography variant="h6" textAlign="left">{groupBreak.getName()}</Typography>
+        <Typography variant="h6" sx={{ textAlign: 'left' }}>{groupBreak.getName()}</Typography>
       </Card>
     </Box>
   )

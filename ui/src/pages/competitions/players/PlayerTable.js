@@ -65,7 +65,7 @@ function PlayerTable ({ competition, competitionID, setSuccessMessage, setErrorM
 
   return (
     <Box>
-      <Box textAlign='right' padding='0px 30px'>
+      <Box sx={{ padding: '0px 30px', textAlign: 'right' }}>
         {
           Roles.roleCheck(userInfo.roles, Roles.Player.create)
           ?
@@ -78,25 +78,25 @@ function PlayerTable ({ competition, competitionID, setSuccessMessage, setErrorM
           null
         }
       </Box>
-      <Box padding='10px 30px'>
+      <Box sx={{ padding: '10px 30px' }}>
         <TableContainer component={Paper}>
           <Table sx={{ minWidth: 650 }} aria-label='simple table'>
             <TableHead>
               <TableRow className='data-table'>
                 <TableCell sx={{ padding: '5px' }} align='center'>
-                  <Typography textAlign='center' variant='button' component='div' className='white'>Name</Typography>
+                  <Typography sx={{ textAlign: 'center' }} variant='button' component='div' className='white'>Name</Typography>
                 </TableCell>
                 <TableCell sx={{ padding: '5px' }} align='center'>
-                  <Typography textAlign='center' variant='button' component='div' className='white'>ID</Typography>
+                  <Typography sx={{ textAlign: 'center' }} variant='button' component='div' className='white'>ID</Typography>
                 </TableCell>
                 <TableCell sx={{ padding: '5px' }} align='center'>
-                  <Typography textAlign='center' variant='button' component='div' className='white'>Number</Typography>
+                  <Typography sx={{ textAlign: 'center' }} variant='button' component='div' className='white'>Number</Typography>
                 </TableCell>
                 <TableCell sx={{ padding: '5px' }} align='center'>
-                  <Typography textAlign='center' variant='button' component='div' className='white'>Team</Typography>
+                  <Typography sx={{ textAlign: 'center' }} variant='button' component='div' className='white'>Team</Typography>
                 </TableCell>
                   <TableCell sx={{ padding: '5px' }} align='right'>
-                    <Typography textAlign='right' variant='button' component='div' className='white'>Actions</Typography>
+                    <Typography sx={{ textAlign: 'right' }} variant='button' component='div' className='white'>Actions</Typography>
                   </TableCell>
               </TableRow>
             </TableHead>

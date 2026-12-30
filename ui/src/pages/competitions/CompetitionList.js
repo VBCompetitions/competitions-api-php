@@ -6,7 +6,7 @@ import {
   Box,
   Button,
   Divider,
-  Grid2,
+  Grid,
   IconButton,
   LinearProgress,
   Typography
@@ -58,13 +58,13 @@ export default function CompetitionList ({ setSuccessMessage, setErrorMessage })
 
   if (navigation.state !== 'idle') {
     return  (
-      <Box padding="5px">
-        <Box padding="10px 10px 5px 10px">
+      <Box sx={{ padding: '5px' }}>
+        <Box sx={{ padding: '10px 10px 5px 10px' }}>
           <Box sx={{ display: 'flex' }}>
-            <Typography sx={{ flexGrow: '1', marginBottom: '3px' }} variant="h5" textAlign="left" gutterBottom>Loading Competition...</Typography>
+            <Typography sx={{ flexGrow: '1', marginBottom: '3px', textAlign: 'left' }} variant="h5" gutterBottom>Loading Competition...</Typography>
           </Box>
         </Box>
-        <Box padding="10px">
+        <Box sx={{ padding: '10px' }}>
           <LinearProgress />
         </Box>
       </Box>
@@ -74,27 +74,27 @@ export default function CompetitionList ({ setSuccessMessage, setErrorMessage })
   let newCompetitionButton = null
   if (Roles.roleCheck(userInfo.roles, Roles.Competition.create)) {
     newCompetitionButton = (
-      <Box textAlign="left" paddingLeft="10px">
+      <Box  sx={{ textAlign: 'left', paddingLeft: '10px' }}>
         <Button aria-label="New competition" variant="outlined" startIcon={<AddRounded />} onClick={openNewCompetition}>New Competition</Button>
       </Box>
     )
   }
   return (
-    <Box padding="5px">
-      <Box padding="10px 10px 5px 10px">
+    <Box sx={{ padding: '5px' }}>
+      <Box sx={{ padding: '10px 10px 5px 10px' }}>
         <Box sx={{ display: 'flex' }}>
           <Link to={`/`}>
             <IconButton size="small" aria-label="refresh list" sx={{ marginRight: '10px' }}  color="inherit">
               <HomeRounded color='action' />
             </IconButton>
           </Link>
-          <Typography sx={{ flexGrow: '1', marginBottom: '3px' }} variant="h5" textAlign="left" gutterBottom>Competitions</Typography>
+          <Typography sx={{ flexGrow: '1', marginBottom: '3px', textAlign: 'left' }} variant="h5" gutterBottom>Competitions</Typography>
           <IconButton size="small" aria-label="refresh list" onClick={() => { navigate('.', { replace: true }) }} color="inherit">
             <RefreshRounded color='action' />
           </IconButton>
         </Box>
       </Box>
-      <Box padding='10px' paddingBottom={'20px'}>
+      <Box sx={{ padding: '10px 10px 20px 10px' }}>
         {
           loading
           ?
@@ -104,8 +104,8 @@ export default function CompetitionList ({ setSuccessMessage, setErrorMessage })
         }
       </Box>
       {newCompetitionButton}
-      <Box padding="10px">
-        <Grid2 container spacing={2}>
+      <Box sx={{ padding: '10px' }}>
+        <Grid container spacing={2}>
           {competitionList.sort((a, b) => {
             if (a.complete && !b.complete) {
               return 1
@@ -116,7 +116,7 @@ export default function CompetitionList ({ setSuccessMessage, setErrorMessage })
           }).map(item => (
             <CompetitionCard key={item.id} competition={item} setLoading={setLoading} setSuccessMessage={setSuccessMessage} setErrorMessage={setErrorMessage} />
           ))}
-        </Grid2>
+        </Grid>
       </Box>
       { newCompetitionOpen ? <NewCompetition closeDialog={closeNewCompetition} loadCompetition={loadCompetition} setSuccessMessage={setSuccessMessage} setErrorMessage={setErrorMessage} /> : null }
     </Box>

@@ -60,18 +60,18 @@ export default function Settings ({ tabSelected, setSuccessMessage, setErrorMess
         )
     }
     ui = (
-      <Box padding="5px">
-        <Box padding="10px 10px 5px 10px">
+      <Box sx={{ padding: '5px' }}>
+        <Box sx={{ padding: '10px 10px 5px 10px' }}>
           <Box sx={{ display: 'flex' }}>
             <Link to={`/`}>
               <IconButton size="small" aria-label="refresh list" sx={{ marginRight: '10px' }}  color="inherit">
                 <HomeRoundedIcon color='action' />
               </IconButton>
             </Link>
-            <Typography sx={{ flexGrow: '1', marginBottom: '3px' }} variant="h5" textAlign="left" gutterBottom>Settings</Typography>
+            <Typography sx={{ flexGrow: '1', marginBottom: '3px', textAlign: 'left' }} variant="h5" gutterBottom>Settings</Typography>
           </Box>
         </Box>
-        <Box padding="10px">
+        <Box sx={{ padding: '10px' }}>
         {
           loading
           ?
@@ -80,7 +80,7 @@ export default function Settings ({ tabSelected, setSuccessMessage, setErrorMess
           <Divider sx={{ borderBottomWidth: 4, borderColor: '#1976d2' }} />
         }
         </Box>
-        <Box padding="10px">
+        <Box sx={{ padding: '10px' }}>
           <Box sx={{ borderBottom: 1, borderColor: '#93b6d9' }}>
             <Tabs value={tabID} onChange={changeTab} aria-label="settings tabs">
               <Tab icon={<SettingsRoundedIcon />} iconPosition="start" label="Config" id='simple-tab-config' aria-controls='simple-tabpanel-0' />

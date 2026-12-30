@@ -165,18 +165,18 @@ export default function Account ({ username: usernameFromRoot,  setSuccessMessag
   }
 
   return (
-    <Box padding='5px' sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-      <Box padding='10px 10px 5px 10px'>
+    <Box sx={{ padding: '5px', display: 'flex', flexDirection: 'column', height: '100%' }}>
+      <Box sx={{ padding: '10px 10px 5px 10px' }}>
         <Box sx={{ display: 'flex' }}>
           <Link to={`/`}>
             <IconButton size="small" aria-label="refresh list" sx={{ marginRight: '10px' }}  color="inherit">
               <HomeRoundedIcon color='action' />
             </IconButton>
           </Link>
-          <Typography sx={{ flexGrow: '1', marginBottom: '3px' }} variant='h5' textAlign='left'>Account</Typography>
+          <Typography sx={{ flexGrow: '1', marginBottom: '3px', textAlign: 'left' }} variant='h5'>Account</Typography>
         </Box>
       </Box>
-      <Box padding='10px'>
+      <Box sx={{ padding: '10px' }}>
         {
           loading
           ?
@@ -185,10 +185,10 @@ export default function Account ({ username: usernameFromRoot,  setSuccessMessag
           <Divider sx={{ borderBottomWidth: 4, borderColor: '#1976d2' }} />
         }
       </Box>
-      <Box padding="10px 30px">
+      <Box sx={{ padding: '10px 30px' }}>
         <Box className='data-box'>
           <Box className='data-box-header'>
-            <Typography sx={{ flexGrow: '1', marginBottom: '3px' }} variant='h5' textAlign='left'>User profile</Typography>
+            <Typography sx={{ flexGrow: '1', marginBottom: '3px', textAlign: 'left' }} variant='h5'>User profile</Typography>
           </Box>
           <Box>
             <Box className='data-box-section'>
@@ -269,15 +269,15 @@ export default function Account ({ username: usernameFromRoot,  setSuccessMessag
           </Box>
         </Box>
       </Box>
-      <Box padding="10px 30px">
+      <Box sx={{ padding: '10px 30px' }}>
         <Box className='data-box'>
           <Box className='data-box-header'>
-            <Typography sx={{ flexGrow: '1', marginBottom: '3px' }} variant='h5' textAlign='left'>API Keys</Typography>
+            <Typography sx={{ flexGrow: '1', marginBottom: '3px', textAlign: 'left' }} variant='h5'>API Keys</Typography>
           </Box>
           <Box>
             <Box className='data-box-section'>
               <Box className='data-box-object'>
-                <Typography sx={{ marginBottom: '3px' }} variant='body2' textAlign='left'>API Keys can be used to call the Competitions API directly</Typography>
+                <Typography sx={{ marginBottom: '3px', textAlign: 'left' }} variant='body2'>API Keys can be used to call the Competitions API directly</Typography>
               </Box>
               <Box className='data-box-buttons'>
                 <Button aria-label='New API Key' variant='outlined' onClick={openCreateKey}>Create New Key</Button>
@@ -287,9 +287,9 @@ export default function Account ({ username: usernameFromRoot,  setSuccessMessag
               accountInfo.apiKeys.map(apiKey => (
                 <Box key={apiKey.keyID} className='data-box-section'>
                   <Box className='data-box-object'>
-                    <Typography sx={{ marginBottom: '3px' }} variant='subtitle1' textAlign='left'>{apiKey.description}</Typography>
-                    <Typography sx={{ marginBottom: '3px', fontStyle: 'italic' }} variant='body2' textAlign='left'>created: {apiKey.created}</Typography>
-                    <Typography sx={{ marginBottom: '3px', fontStyle: 'italic' }} variant='body2' textAlign='left'>last used: {apiKey.lastUsed === '' ? 'never' : apiKey.lastUsed}</Typography>
+                    <Typography sx={{ marginBottom: '3px', textAlign: 'left' }} variant='subtitle1'>{apiKey.description}</Typography>
+                    <Typography sx={{ marginBottom: '3px', fontStyle: 'italic', textAlign: 'left' }} variant='body2'>created: {apiKey.created}</Typography>
+                    <Typography sx={{ marginBottom: '3px', fontStyle: 'italic', textAlign: 'left' }} variant='body2'>last used: {apiKey.lastUsed === '' ? 'never' : apiKey.lastUsed}</Typography>
                   </Box>
                   <Box className='data-box-buttons'>
                   <IconButton size="large" onClick={() => {openUpdateKey(apiKey.keyID)}} aria-label="refresh list" sx={{ marginRight: '10px' }}  color="inherit">

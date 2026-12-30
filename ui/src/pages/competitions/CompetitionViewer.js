@@ -9,7 +9,7 @@ import {
   Button,
   Divider,
   LinearProgress,
-  Grid2,
+  Grid,
   IconButton,
   Typography
 } from '@mui/material'
@@ -89,37 +89,37 @@ export default function CompetitionViewer ({ setSuccessMessage, setErrorMessage 
   function addClubDialogOpen () {}
 
   if (navigation.state === 'loading') {
-    return <Box padding="5px">
-      <Box padding="10px 10px 5px 10px">
+    return <Box sx={{ padding: '5px' }}>
+      <Box sx={{ padding: '10px 10px 5px 10px' }}>
         <Box sx={{ display: 'flex' }}>
           <Link to={`/`}>
             <IconButton size="small" aria-label="refresh list" sx={{ marginRight: '10px' }}  color="inherit">
               <ArrowBackRounded color='action' />
             </IconButton>
           </Link>
-          <Typography sx={{ flexGrow: '1', marginBottom: '3px' }} variant="h5" textAlign="left" gutterBottom>
+          <Typography sx={{ flexGrow: '1', marginBottom: '3px', textAlign: 'left' }} variant="h5" gutterBottom>
             {
               navigation.location && navigation.location.pathname === '/c' ? 'Getting Competition List...' : 'Loading Competition...'
             }
           </Typography>
         </Box>
       </Box>
-      <Box padding="10px">
+      <Box sx={{ padding: '10px' }}>
         {navigation.location ? <LinearProgress /> : <Divider sx={{ borderBottomWidth: 4, borderColor: '#1976d2' }} />}
       </Box>
     </Box>
   }
 
   return (
-    <Box padding="5px">
-      <Box padding="10px 10px 5px 10px">
+    <Box sx={{ padding: '5px' }}>
+      <Box sx={{ padding: '10px 10px 5px 10px' }}>
         <Box sx={{ display: 'flex' }}>
           <Link to={`/c`}>
             <IconButton size="small" aria-label="refresh list" sx={{ marginRight: '10px' }} color="inherit">
               <ArrowBackRounded color='action' />
             </IconButton>
           </Link>
-          <Typography sx={{ flexGrow: '1', marginBottom: '3px' }} variant="h5" textAlign="left" gutterBottom>{competition.getName()}</Typography>
+          <Typography sx={{ flexGrow: '1', marginBottom: '3px', textAlign: 'left' }} variant="h5" gutterBottom>{competition.getName()}</Typography>
           {
             Roles.roleCheck(userInfo.roles, Roles.Competition.update)
             ?
@@ -134,70 +134,70 @@ export default function CompetitionViewer ({ setSuccessMessage, setErrorMessage 
           </IconButton>
         </Box>
       </Box>
-      <Box padding="10px">
+      <Box sx={{ padding: '10px' }}>
         { navigation.location || loading ? <LinearProgress /> : <Divider sx={{ borderBottomWidth: 4, borderColor: '#1976d2' }} /> }
       </Box>
-      <Box padding="10px">
+      <Box sx={{ padding: '10px' }}>
         <Accordion sx={{ backgroundColor: '#1976d2', color: 'white' }}>
-          <AccordionSummary expandIcon={<ExpandMore sx={{ color: 'white' }} />} aria-controls="panel1-content" id="panel1-header"><Typography variant="h6" textAlign="left">Clubs</Typography></AccordionSummary>
+          <AccordionSummary expandIcon={<ExpandMore sx={{ color: 'white' }} />} aria-controls="panel1-content" id="panel1-header"><Typography variant="h6" sx={{ textAlign: 'left' }}>Clubs</Typography></AccordionSummary>
           <AccordionDetails sx={{ backgroundColor: '#eaf5ff' }}>
-            <Grid2 container spacing={2}>
+            <Grid container spacing={2}>
               {competition.getClubs().sort((a, b) => {
                 return a.getName().localeCompare(b.getName())
               }).map(item => (
                 <ClubCard key={item.id} selectAction={() => { /* TODO */ }} competition={competition} club={item} triggerLoading={triggerLoading} triggerRefresh={refreshCompetitionData} />
               ))}
-              <Box padding="8px" sx={{ width: 150, height: 120 }}>
+              <Box sx={{ padding: '8px', width: 150, height: 120 }}>
                 <Button aria-label="Club Team" variant="outlined" startIcon={<AddRounded />} onClick={addClubDialogOpen} sx={{ backgroundColor: 'white', width: 150, height: 120 }}>Add Club</Button>
               </Box>
-            </Grid2>
+            </Grid>
           </AccordionDetails>
         </Accordion>
       </Box>
-      <Box padding="10px">
+      <Box sx={{ padding: '10px' }}>
         <Accordion sx={{ backgroundColor: '#1976d2', color: 'white' }}>
-          <AccordionSummary expandIcon={<ExpandMore sx={{ color: 'white' }} />} aria-controls="panel1-content" id="panel1-header"><Typography variant="h6" textAlign="left">Teams</Typography></AccordionSummary>
+          <AccordionSummary expandIcon={<ExpandMore sx={{ color: 'white' }} />} aria-controls="panel1-content" id="panel1-header"><Typography variant="h6"  sx={{ textAlign: 'left' }}>Teams</Typography></AccordionSummary>
           <AccordionDetails sx={{ backgroundColor: '#eaf5ff' }}>
             <TeamList competition={competition} competitionID={competitionID} setLoading={setLoading} setSuccessMessage={setSuccessMessage} setErrorMessage={setErrorMessage} />
           </AccordionDetails>
         </Accordion>
       </Box>
-      <Box padding="10px">
+      <Box sx={{ padding: '10px' }}>
         <Accordion sx={{ backgroundColor: '#1976d2', color: 'white' }}>
-          <AccordionSummary expandIcon={<ExpandMore sx={{ color: 'white' }} />} aria-controls="panel1-content" id="panel1-header"><Typography variant="h6" textAlign="left">Players</Typography></AccordionSummary>
+          <AccordionSummary expandIcon={<ExpandMore sx={{ color: 'white' }} />} aria-controls="panel1-content" id="panel1-header"><Typography variant="h6"  sx={{ textAlign: 'left' }}>Players</Typography></AccordionSummary>
           <AccordionDetails sx={{ backgroundColor: '#eaf5ff' }}>
             <PlayerTable competition={competition} competitionID={competitionID} setSuccessMessage={setSuccessMessage} setErrorMessage={setErrorMessage} />
           </AccordionDetails>
         </Accordion>
       </Box>
-      <Box padding="10px">
-        <Typography variant="subtitle1" textAlign="left" gutterBottom>Stages</Typography>
+      <Box sx={{ padding: '10px' }}>
+        <Typography variant="subtitle1"  sx={{ textAlign: 'left' }} gutterBottom>Stages</Typography>
         {
           competition.getStages().map(stage => (
             <Accordion defaultExpanded={true} sx={{ backgroundColor: '#1976d2', color: 'white' }}>
-              <AccordionSummary expandIcon={<ExpandMore sx={{ color: 'white' }} />} aria-controls="panel1-content" id="panel1-header"><Typography variant="h6" textAlign="left">{stage.getName()}</Typography></AccordionSummary>
+              <AccordionSummary expandIcon={<ExpandMore sx={{ color: 'white' }} />} aria-controls="panel1-content" id="panel1-header"><Typography variant="h6"  sx={{ textAlign: 'left' }}>{stage.getName()}</Typography></AccordionSummary>
               <AccordionDetails sx={{ backgroundColor: '#eaf5ff' }}>
                 {
                   Array.isArray(stage.getDescription())
                   ?
-                  <Typography sx={{ color: 'black'}} variant="body2" textAlign="left">Description:<br/>{stage.getDescription().join(<br/>)}<br/><br/></Typography>
+                  <Typography sx={{ color: 'black', textAlign: 'left'}} variant="body2" >Description:<br/>{stage.getDescription().join(<br/>)}<br/><br/></Typography>
                   :
                   <></>
                 }
-                <Typography sx={{ color: 'black'}} variant="subtitle1" textAlign="left" gutterBottom>Groups</Typography>
+                <Typography sx={{ color: 'black', textAlign: 'left'}} variant="subtitle1" gutterBottom>Groups</Typography>
                 {
                   stage.getGroups().map(group => (
                     <Accordion sx={{ backgroundColor: '#1976d2', color: 'white' }}>
-                      <AccordionSummary expandIcon={<ExpandMore sx={{ color: 'white' }}/>} aria-controls="panel1-content" id="panel1-header"><Typography variant="h6" textAlign="left">{group.getName()}</Typography></AccordionSummary>
+                      <AccordionSummary expandIcon={<ExpandMore sx={{ color: 'white' }}/>} aria-controls="panel1-content" id="panel1-header"><Typography variant="h6"  sx={{ textAlign: 'left' }}>{group.getName()}</Typography></AccordionSummary>
                       <AccordionDetails sx={{ backgroundColor: '#eaf5ff' }}>
                       {
                         Array.isArray(group.getDescription())
                         ?
-                        <Typography sx={{ color: 'black'}} variant="body2" textAlign="left">Description:<br/>{group.getDescription().join(<br/>)}<br/><br/></Typography>
+                        <Typography sx={{ color: 'black', textAlign: 'left'}} variant="body2">Description:<br/>{group.getDescription().join(<br/>)}<br/><br/></Typography>
                         :
                         <></>
                       }
-                      <Typography sx={{ color: 'black'}} variant="subtitle1" textAlign="left" gutterBottom>Matches</Typography>
+                      <Typography sx={{ color: 'black', textAlign: 'left'}} variant="subtitle1" gutterBottom>Matches</Typography>
                         {
                           group.getMatches().map(match => (
                             match instanceof CGroupMatch

@@ -136,21 +136,21 @@ export default function Users ({ setSuccessMessage, setErrorMessage }) {
 
   if (Roles.roleCheck(userInfo.roles, [Roles.ADMIN])) {
     return (
-      <Box padding='5px' sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-        <Box padding='10px 10px 5px 10px'>
+      <Box sx={{ padding: '5px', display: 'flex', flexDirection: 'column', height: '100%' }}>
+        <Box sx={{ padding: '10px 10px 5px 10px' }}>
           <Box sx={{ display: 'flex' }}>
             <Link to={`/`}>
               <IconButton size='small' aria-label='refresh list' sx={{ marginRight: '10px' }}  color='inherit'>
                 <HomeRoundedIcon color='action' />
               </IconButton>
             </Link>
-            <Typography sx={{ flexGrow: '1', marginBottom: '3px' }} variant='h5' textAlign='left' gutterBottom>Users</Typography>
+            <Typography sx={{ flexGrow: '1', marginBottom: '3px', textAlign: 'left' }} variant='h5' gutterBottom>Users</Typography>
             <IconButton size="small" aria-label="refresh list" onClick={() => { navigate('.', { replace: true }) }} color="inherit">
               <RefreshRoundedIcon color='action' />
             </IconButton>
           </Box>
         </Box>
-        <Box padding='10px' paddingBottom={'20px'}>
+        <Box sx={{ padding: '10px 10px 20px 10px' }}>
           {
             loading
             ?
@@ -159,31 +159,31 @@ export default function Users ({ setSuccessMessage, setErrorMessage }) {
             <Divider sx={{ borderBottomWidth: 4, borderColor: '#1976d2' }} />
           }
         </Box>
-        <Box textAlign='right' padding='0px 30px'>
+        <Box sx={{ padding: '0px 30px', textAlign: 'right' }}>
           <Button aria-label='New user' variant='outlined' startIcon={<PersonAddAltRoundedIcon />} onClick={openNewUser}>New User</Button>
         </Box>
-        <Box padding='10px 30px'>
+        <Box sx={{ padding: '10px 30px' }}>
           <TableContainer component={Paper}>
             <Table sx={{ minWidth: 650 }} aria-label='simple table'>
               <TableHead>
                 <TableRow className='data-table'>
                   <TableCell align='center'>
-                    <Typography textAlign='center' variant='button' component='div' className='white'>Username</Typography>
+                    <Typography sx={{ textAlign: 'center' }} variant='button' component='div' className='white'>Username</Typography>
                   </TableCell>
                   <TableCell align='center'>
-                    <Typography textAlign='center' variant='button' component='div' className='white'>Last Login</Typography>
+                    <Typography sx={{ textAlign: 'center' }} variant='button' component='div' className='white'>Last Login</Typography>
                   </TableCell>
                   <TableCell align='center'>
-                    <Typography textAlign='center' variant='button' component='div' className='white'>State</Typography>
+                    <Typography sx={{ textAlign: 'center' }} variant='button' component='div' className='white'>State</Typography>
                   </TableCell>
                   <TableCell align='center'>
-                    <Typography textAlign='center' variant='button' component='div' className='white'>Roles</Typography>
+                    <Typography sx={{ textAlign: 'center' }} variant='button' component='div' className='white'>Roles</Typography>
                   </TableCell>
                   <TableCell align='center'>
-                    <Typography textAlign='center' variant='button' component='div' className='white'>App</Typography>
+                    <Typography sx={{ textAlign: 'center' }} variant='button' component='div' className='white'>App</Typography>
                   </TableCell>
                   <TableCell align='center'>
-                    <Typography textAlign='center' variant='button' component='div' className='white'>Actions</Typography>
+                    <Typography sx={{ textAlign: 'center' }} variant='button' component='div' className='white'>Actions</Typography>
                   </TableCell>
                 </TableRow>
               </TableHead>
@@ -196,7 +196,7 @@ export default function Users ({ setSuccessMessage, setErrorMessage }) {
                     <TableCell align='center'>{user.username}</TableCell>
                     <TableCell align='center'>{user.lastLogin}</TableCell>
                     <TableCell align='center'>
-                      <Typography textAlign='center' variant='body2' component='span' className={user.state === 'active' ? 'green' : user.state === 'suspended' ? 'orange' : 'blue' }>{user.state}</Typography>
+                      <Typography sx={{ textAlign: 'center' }} variant='body2' component='span' className={user.state === 'active' ? 'green' : user.state === 'suspended' ? 'orange' : 'blue' }>{user.state}</Typography>
                       {
                         user.state === 'pending'
                         ?

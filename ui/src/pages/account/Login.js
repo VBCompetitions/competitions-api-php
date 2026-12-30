@@ -34,20 +34,20 @@ export default function Login () {
   }
 
   return (
-    <Box padding='5px' sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-      <Box padding='10px 10px 5px 10px'>
+    <Box sx={{ padding: '5px', display: 'flex', flexDirection: 'column', height: '100%' }}>
+      <Box sx={{ padding: '10px 10px 5px 10px' }}>
         <Box sx={{ display: 'flex' }}>
-          <Typography sx={{ flexGrow: '1', marginBottom: '3px' }} variant='h5' textAlign='left' gutterBottom>{'\u00A0'}</Typography>
+          <Typography sx={{ flexGrow: '1', marginBottom: '3px', textAlign: 'left' }} variant='h5' gutterBottom>{'\u00A0'}</Typography>
         </Box>
       </Box>
-      <Box padding='10px'>
+      <Box sx={{ padding: '10px' }}>
         <Divider sx={{ borderBottomWidth: 4, borderColor: '#1976d2' }} />
       </Box>
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexGrow: '1', flexDirection: 'column' }}>
         <Box sx={{ flexGrow: '1' }}></Box>
         <Box className='login-box'>
           <Box className='login-top'>
-            <Typography sx={{ flexGrow: '1', marginBottom: '0' }} variant='h5' textAlign='center'>VBCompetitions</Typography>
+            <Typography sx={{ flexGrow: '1', marginBottom: '0', textAlign: 'center' }} variant='h5'>VBCompetitions</Typography>
           </Box>
           <form method='post' action={`${window.VBC_UI_URL}/login${searchParams.has('returnTo') ? '?returnTo='+searchParams.get('returnTo') : ''}`}>
             <Box className='login-input'>

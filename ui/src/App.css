@@ -143,6 +143,7 @@ div.data-box-buttons {
   background-color: var(--color-blue);
   color: #ffffff;
   padding: 20px;
+  border-radius: 6px 6px 0px 0px;
 }
 
 .login-input {
