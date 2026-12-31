@@ -5,8 +5,8 @@ require_once join(DIRECTORY_SEPARATOR, [__DIR__, '..', '..', '..', 'vendor', 'au
 use VBCompetitions\CompetitionsAPI\App;
 
 $config = [
-  'url_base_path' => '/competitions-api-php/example/my-app/my-pages/profile.php',
-  'url_logout_path' => '/competitions-api-php/example/my-app/my-pages',
+  'url_base_path' => '/example/my-app/my-pages',
+  'url_logout_path' => '/example/my-app/my-pages',
   'vbc_dir' => join(DIRECTORY_SEPARATOR, [__DIR__, '..', '..', 'data']),
 ];
 
@@ -14,7 +14,7 @@ $app = new App($config);
 
 if (!$app->initialiseSession()) {
     $app->destroySession();
-    header('Location: /competitions-api-php/example/vbc/ui/login?returnTo=/competitions-api-php/example/my-app/my-pages/profile.php');
+    header('Location: /example/vbc/ui/login?returnTo=/example/my-app/my-pages/profile.php');
     exit;
 }
 

@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Link, redirect, useLoaderData, useRouteLoaderData } from 'react-router'
+import { Link, redirect, useLoaderData, useNavigate, useRouteLoaderData } from 'react-router'
 
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
@@ -40,6 +40,7 @@ export async function accountLoader() {
 export default function Account ({ username: usernameFromRoot,  setSuccessMessage, setErrorMessage, setUsername: setRootUsername }) {
   const accountInfo = useLoaderData()
   const userInfo = useRouteLoaderData('root')
+  const navigate = useNavigate()
 
   const [showPassword, setShowPassword] = useState(false)
   const [showRePassword, setShowRePassword] = useState(false)
@@ -144,6 +145,7 @@ export default function Account ({ username: usernameFromRoot,  setSuccessMessag
 
   function closeNewKey () {
     setNewKeyOpen(false)
+    navigate('.', { replace: true })
   }
 
   function openUpdateKey (keyID) {
@@ -305,8 +307,8 @@ export default function Account ({ username: usernameFromRoot,  setSuccessMessag
           </Box>
         </Box>
       </Box>
-      {createKeyOpen ? <CreateKey setNewAPIKey={setNewAPIKey} openNewKey={openNewKey} closeDialog={closeCreateKey} setLoading={setLoading} setSuccessMessage={setSuccessMessage} setErrorMessage={setErrorMessage} /> : null}
-      {newKeyOpen ? <NewKey newAPIKey={newAPIKey} closeDialog={closeNewKey} setLoading={setLoading} setSuccessMessage={setSuccessMessage} setErrorMessage={setErrorMessage} /> : null}
+      {createKeyOpen ? <CreateKey setNewAPIKey={setNewAPIKey} openNewKey={openNewKey} closeDialog={closeCreateKey} setLoading={setLoading} setErrorMessage={setErrorMessage} /> : null}
+      {newKeyOpen ? <NewKey newAPIKey={newAPIKey} closeDialog={closeNewKey} /> : null}
       {updateKeyOpen ? <UpdateKey updateKeyID={updateKeyID} currentUpdateKeyDescription={currentUpdateKeyDescription} closeDialog={closeUpdateKey} setLoading={setLoading} setSuccessMessage={setSuccessMessage} setErrorMessage={setErrorMessage} /> : null}
       {deleteKeyOpen ? <DeleteKey deleteKeyID={deleteKeyID} deleteKeyDescription={deleteKeyDescription} closeDialog={closeDeleteKey} setLoading={setLoading} setSuccessMessage={setSuccessMessage} setErrorMessage={setErrorMessage} /> : null}
     </Box>

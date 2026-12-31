@@ -9,12 +9,12 @@ import DialogTitle from '@mui/material/DialogTitle'
 import DialogContent from '@mui/material/DialogContent'
 import Typography from '@mui/material/Typography'
 
-export default function UserLink ({ user, closeDialog, setSuccessMessage, setErrorMessage }) {
+export default function UserLink ({ user, closeDialog, setErrorMessage }) {
   async function userLinkCopy () {
     const activationInfo = `Username:\n${user ? user.username : ''}\nActivation Link:\n${user ? `${window.location.href.replace('/users', '/account/')}${user.linkID}` : ''}`
     await navigator.clipboard.writeText(activationInfo)
 
-    // TODO - this success message causes a redraw, which causes the loader to fire again and load the new user.
+    // This success message causes a redraw, which causes the loader to fire again and load the new user.
     // When we then close the dialog, we load again, so let's not have a success message
     // setSuccessMessage('Info copied')
   }
