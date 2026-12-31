@@ -10,7 +10,7 @@ import TextField from '@mui/material/TextField'
 
 import { createKey } from '../../../apis/uidataAPI'
 
-export default function CreateKey ({ setNewAPIKey, openNewKey, closeDialog, setLoading, setSuccessMessage, setErrorMessage }) {
+export default function CreateKey ({ setNewAPIKey, openNewKey, closeDialog, setLoading, setErrorMessage }) {
 
   const [createKeyDescription, setCreateKeyDescription] = useState('')
   const [createKeyDescriptionInvalid, setCreateKeyDescriptionInvalid] = useState(false)
@@ -23,7 +23,9 @@ export default function CreateKey ({ setNewAPIKey, openNewKey, closeDialog, setL
       setNewAPIKey(newKey.key)
       openNewKey()
       setLoading(false)
-      setSuccessMessage('API Key created')
+      // This success message causes a redraw, which causes the loader to fire again and load the new user.
+      // When we then close the dialog, we load again, so let's not have a success message
+      // setSuccessMessage('API Key created')
     } catch (error) {
       setLoading(false)
       setErrorMessage(error.message)

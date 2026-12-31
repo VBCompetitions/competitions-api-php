@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "./static/css/main.4a51465b.css",
-    "main.js": "./static/js/main.fda08330.js",
+    "main.js": "./static/js/main.f5a43c62.js",
     "static/js/488.96127f71.chunk.js": "./static/js/488.96127f71.chunk.js",
     "static/media/roboto-latin-700-normal.woff2": "./static/media/roboto-latin-700-normal.a4d2e436d73a1b917489.woff2",
     "static/media/roboto-latin-500-normal.woff2": "./static/media/roboto-latin-500-normal.a3ab1a460066cb11d74c.woff2",
@@ -45,11 +45,11 @@
     "static/media/roboto-greek-ext-400-normal.woff2": "./static/media/roboto-greek-ext-400-normal.fc9a64b8d53b57ac6fa6.woff2",
     "index.html": "./index.html",
     "main.4a51465b.css.map": "./static/css/main.4a51465b.css.map",
-    "main.fda08330.js.map": "./static/js/main.fda08330.js.map",
+    "main.f5a43c62.js.map": "./static/js/main.f5a43c62.js.map",
     "488.96127f71.chunk.js.map": "./static/js/488.96127f71.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.4a51465b.css",
-    "static/js/main.fda08330.js"
+    "static/js/main.f5a43c62.js"
   ]
 }
